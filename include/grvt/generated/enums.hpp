@@ -172,26 +172,28 @@ struct OrderRejectReasonDef {
     ISOLATED_MARGIN_EXCEEDS_LTV = 67,
     // the sub-order of a chase algo order was cancelled by a re-price, which replaced it with a new sub-order at an updated price. Whatever it had traded before...
     ORDER_REPRICED = 68,
+    // the sub-order of an algo order was cancelled because its algo order ended: it was cancelled, it expired, it was filled, or Gravity cancelled it
+    ALGO_ORDER_CANCEL = 69,
     // rfq_id was set on an order whose instrument is not a STABLE_PERP; RFQ is a STABLE_PERP-only product
-    RFQ_ID_REQUIRES_STABLE_PERP = 69,
+    RFQ_ID_REQUIRES_STABLE_PERP = 70,
     // is_private = true is not supported yet; private per-RFQ quote pools are post-MVP
-    RFQ_PRIVATE_POOL_NOT_SUPPORTED = 70,
+    RFQ_PRIVATE_POOL_NOT_SUPPORTED = 71,
     // the taker order accepting an RFQ must be a bounded IOC order — IOC, carrying a limit price; an acceptance takes liquidity immediately and must not be able to...
-    RFQ_REQUIRES_IOC = 71,
+    RFQ_REQUIRES_IOC = 72,
     // the order does not match the RFQ it references — wrong instrument, or a side the RFQ did not request
-    RFQ_MISMATCH = 72,
+    RFQ_MISMATCH = 73,
     // the RFQ already has a taker order bound to it; an RFQ accepts only one
-    RFQ_ALREADY_BOUND = 73,
+    RFQ_ALREADY_BOUND = 74,
     // a resting order carrying rfq_id must be an ECN quote (is_ecn = true)
-    RFQ_MAKER_MUST_BE_ECN = 74,
+    RFQ_MAKER_MUST_BE_ECN = 75,
     // fill-or-kill is not supported on STABLE_PERP yet
-    FOK_NOT_SUPPORTED = 75,
+    FOK_NOT_SUPPORTED = 76,
     // market orders are not supported on STABLE_PERP; a taker order must be a bounded IOC order, carrying a limit price
-    MARKET_ORDER_NOT_SUPPORTED = 76,
+    MARKET_ORDER_NOT_SUPPORTED = 77,
     // STABLE_PERP orders are disabled on this cluster
-    STABLE_PERP_ORDER_NOT_SUPPORTED = 77,
+    STABLE_PERP_ORDER_NOT_SUPPORTED = 78,
   };
-  static constexpr ::std::array<::grvt::EnumValue, 78> values{{
+  static constexpr ::std::array<::grvt::EnumValue, 79> values{{
       {"UNSPECIFIED", 0},
       {"CLIENT_CANCEL", 1},
       {"CLIENT_BULK_CANCEL", 2},
@@ -261,6 +263,7 @@ struct OrderRejectReasonDef {
       {"VAULT_NON_QUOTE_INVESTMENT_CURRENCY", 72},
       {"ISOLATED_MARGIN_EXCEEDS_LTV", 73},
       {"ORDER_REPRICED", 74},
+      {"ALGO_ORDER_CANCEL", 75},
       {"RFQ_ID_REQUIRES_STABLE_PERP", 161},
       {"RFQ_PRIVATE_POOL_NOT_SUPPORTED", 162},
       {"RFQ_REQUIRES_IOC", 163},
