@@ -144,7 +144,7 @@ struct OrderRejectReasonDef {
     PRIVATE_QUOTE_REQUIRES_RFQ = 53,
     // a signed slippage bound filled in limit_price is required
     STABLE_PERP_REQUIRES_PRICE_BOUND = 54,
-    // SFP order only supports trigger_by = index or mid
+    // The trigger price type is not supported for this instrument
     UNSUPPORTED_TRIGGER_BY = 55,
     // the order was rejected because the referenced RFQ could not be found
     RFQ_NOT_FOUND = 56,
